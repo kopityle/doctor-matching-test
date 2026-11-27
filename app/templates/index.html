@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сопоставление врачей</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Medical API + каталог врачей</p>
+        <h1>Сопоставление врачей</h1>
+        <p class="hero-text">Приложение загружает врачей из двух источников, сопоставляет записи по ФИО и специальности и показывает совпадения, возможные совпадения и расхождения.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">↻</span>
+          <span>Обновить данные</span>
+        </button>
+        <p id="updatedAt" class="updated-at" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Сводка">
+      <article class="stat-card"><div class="stat-label">Всего записей</div><div id="statAll" class="stat-value">—</div></article>
+      <article class="stat-card"><div class="stat-label">Совпало</div><div id="statMatched" class="stat-value">—</div></article>
+      <article class="stat-card"><div class="stat-label">Возможно совпадение</div><div id="statPossible" class="stat-value">—</div></article>
+      <article class="stat-card"><div class="stat-label">Только в одном источнике</div><div id="statSingle" class="stat-value">—</div></article>
+    </section>
+
+    <section class="panel controls" aria-label="Фильтры">
+      <label class="field search-field">
+        <span>Поиск</span>
+        <input id="searchInput" type="search" placeholder="ФИО, специальность, клиника..." autocomplete="off">
+      </label>
+      <label class="field filter-field">
+        <span>Статус</span>
+        <select id="statusFilter">
+          <option value="all">Все статусы</option>
+          <option value="matched">Совпало</option>
+          <option value="possible">Возможно совпадение</option>
+          <option value="api_only">Только в Medical API</option>
+          <option value="catalog_only">Только в каталоге врачей</option>
+        </select>
+      </label>
+      <div class="meta-box" aria-live="polite">
+        <div id="metaCounts" class="meta-counts">Загрузка данных...</div>
+        <div id="metaDetails" class="meta-details"></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel list-panel" aria-labelledby="listTitle">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">Общий список</p>
+            <h2 id="listTitle">Результаты сопоставления</h2>
+          </div>
+          <div id="visibleCount" class="visible-count"></div>
+        </div>
+        <div id="stateBox" class="state-box" role="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Статус</th>
+                <th>Врач</th>
+                <th>Специальность</th>
+                <th>Стаж</th>
+                <th>Источники</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel detail-panel" aria-labelledby="detailTitle">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">Детали</p>
+            <h2 id="detailTitle">Карточка врача</h2>
+          </div>
+        </div>
+        <div id="detailContent" class="detail-content">
+          <div class="detail-empty">Выберите врача из списка, чтобы увидеть данные из обоих источников рядом.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <template id="rowTemplate">
+    <tr class="result-row">
+      <td data-cell="status"></td>
+      <td data-cell="name"></td>
+      <td data-cell="specialty"></td>
+      <td data-cell="experience"></td>
+      <td data-cell="sources"></td>
+    </tr>
+  </template>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
